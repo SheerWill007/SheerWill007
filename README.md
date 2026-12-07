@@ -1,6 +1,6 @@
 # Aman Law
 
-**Design Engineer | Full-Stack Developer**
+**AI Engineer |Design/Product Engineer | Full-Stack Developer**
 
 Software engineering and design student building end-to-end products where design and engineering are a single discipline. Focus areas: AI agent infrastructure, real-time data systems, and high-quality frontend engineering.
 
