@@ -1,0 +1,45 @@
+name: Update profile art
+
+# Redraws the README cards daily from your real GitHub data.
+# Runs daily, whenever you push to main, and on demand from the Actions tab.
+
+"on":
+  schedule:
+    - cron: "17 0 * * *"   # ~00:17 UTC (~5:47 AM IST) every day
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Scrape real contribution data (no auth needed)
+        run: python scripts/fetch_contributions.py
+
+      - name: Turn your GitHub avatar into the ASCII portrait
+        run: |
+          curl -sSL "https://github.com/${{ github.repository_owner }}.png?size=460" -o avatar.png
+          python scripts/make_ascii_svg.py avatar.png portrait.svg
+          rm avatar.png
+
+      - name: Render README cards (hero, tiles, activity, repos, graph)
+        run: python scripts/render_readme_cards.py
+
+      - name: Commit updated art
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: refresh profile cards [skip ci]"
+          file_pattern: "data/contributions.json portrait.svg cards/*.svg"
