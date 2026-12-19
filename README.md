@@ -1,46 +1,24 @@
-# Aman Law
+<!-- Every card is an animated SVG drawn by scripts/render_readme_cards.py and refreshed daily
+     by .github/workflows/update-profile-art.yml. Personal text lives in scripts/profile_config.py.
+     Spacing is baked into the SVGs, so keep this block free of blank lines and keep the cards in
+     a row on one line with no spaces between them. -->
+<div align="center">
+<a href="https://willx.tech"><img src="./cards/hero.svg" width="100%" alt="Aman Law. AI engineer, design engineer, full-stack. I build end-to-end products where design and engineering are a single discipline." /></a><br>
+<img src="./cards/heatmap.svg" width="100%" alt="Aman's contribution graph, in blue, refreshed daily" /><br>
+<img src="./cards/activity.svg" width="100%" alt="Contributions in the last 12 months, by month, with streak and busiest day" /><br>
+<a href="https://willx.tech/BlogsandProject"><img src="./cards/build.svg" width="33.333%" alt="BUILD: 22K+ orders" /></a><a href="https://github.com/SheerWill007?tab=repositories"><img src="./cards/ship.svg" width="33.333%" alt="SHIP: 13 live apps" /></a><a href="https://linkedin.com/in/willxtech"><img src="./cards/study.svg" width="33.333%" alt="STUDY: B.Tech CSE" /></a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./cards/title-coding-dark.svg" /><img src="./cards/title-coding-light.svg" width="100%" alt="What I'm building" /></picture><br>
+<a href="https://github.com/SheerWill007/Formula-I"><img src="./cards/repo-Formula-I.svg" width="33.333%" alt="Formula-I" /></a><a href="https://github.com/SheerWill007/Pluto"><img src="./cards/repo-Pluto.svg" width="33.333%" alt="Pluto" /></a><a href="https://github.com/SheerWill007/Agent-Sandbox"><img src="./cards/repo-Agent-Sandbox.svg" width="33.333%" alt="Agent-Sandbox" /></a>
+</div>
 
-**AI Engineer |Design/Product Engineer | Full-Stack Developer**
+<p align="center">
+<a href="https://willx.tech">willx.tech</a> &nbsp;/&nbsp; <a href="https://willx.tech/BlogsandProject">projects</a> &nbsp;/&nbsp; <a href="https://linkedin.com/in/willxtech">linkedin</a> &nbsp;/&nbsp; <a href="https://medium.com/@williamtecumsehsherman007">medium</a>
+</p>
 
-Software engineering and design student building end-to-end products where design and engineering are a single discipline. Focus areas: AI agent infrastructure, real-time data systems, and high-quality frontend engineering.
+<p align="center"><img src="koi/koi.gif" width="256" alt="My koi, drawn nightly from my GitHub activity" /></p>
 
----
-
-## Projects
-
-### [F1 Race Analysis Dashboard](https://github.com/SheerWill007/F1)
-
-Full-stack dashboard for analyzing any Formula 1 session from 2018 onward, covering lap positions, tyre strategies, and race results. Deployed on Vercel and Render.
-
-> `Next.js` · `FastAPI` · `TypeScript` · `Python` · `Recharts`
-
-### [Pluto](https://github.com/SheerWill007/Pluto)
-
-Multi-agent AI orchestrator for document intelligence (RAG), Gmail triage, and dynamic code generation. A provider abstraction layer supports OpenAI, Anthropic, Google, and local Ollama models without code changes. Frontend built with React, Vite, and Zustand.
-
-> `FastAPI` · `React` · `Vite` · `TypeScript` · `LangChain` · `ChromaDB` · `Zustand` · `Redis`
-
-### [Boxup: F1 Telemetry and Predictions](https://github.com/SheerWill007/Formula-I)
-
-Real-time Formula 1 telemetry, race analytics, and machine-learning-based championship predictions, built on a Kafka streaming pipeline.
-
-> `Next.js` · `FastAPI` · `TypeScript` · `Python` · `Kafka`
-
-### [Agent Sandbox](https://github.com/SheerWill007/Agent-Sandbox)
-
-Isolated execution environment for AI agents. Each session runs in a dedicated Firecracker microVM with its own Linux kernel and private network namespace, with cold starts of approximately 90 ms. Includes a TypeScript SDK, REST API, MCP server, Prometheus metrics, and scoped API key authentication.
-
-> `TypeScript` · `Firecracker` · `Express` · `MCP` · `Docker` · `Prometheus`
-
-### [TemptingMail](https://github.com/SheerWill007/TemptingMail)
-
-Temporary email service with a refined interface and motion design built on GSAP.
-
-> `Next.js` · `GSAP` · `TypeScript` · `PostgreSQL` · `Prisma` · `SMTP` · `Express`
-
----
-
-## Stack
+<details>
+<summary><b>Stack</b></summary>
 
 ```
 Languages      TypeScript · JavaScript · Python · Rust
@@ -53,11 +31,4 @@ Design         Figma · Motion Graphics
 Cloud          Vercel · AWS · MongoDB · Render · DigitalOcean · Cloudinary · Railways
 ```
 
----
-
-## Currently
-
-- Building and shipping full-stack products
-- Strengthening data structures
-- Teaching design engineering
-- Interests: history, philosophy, and quantum physics
+</details>
