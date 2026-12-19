@@ -26,4 +26,4 @@
 .sh{animation:sheen 5s ease-in-out infinite}
 .rg{opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 1s ease-out both}
 @media (prefers-reduced-motion: reduce){.r,.f,.g,.p,.live,.n,.nu,.ti,.sl,.ai,.ro,.rg{animation:none!important;opacity:1!important;transform:none!important}.sh,.rg{display:none}}
-</style><text class="r" style="animation-delay:4.40s" x="2" y="46" font-family="'Instrument Serif', Georgia, serif" font-size="34" fill="#111111">What I&#x27;m <tspan font-style="italic">building</tspan></text></svg>
+</style><text class="r" style="animation-delay:4.40s" x="2" y="46" font-family="'Instrument Serif', Georgia, serif" font-size="34" fill="#1f2328">What I&#x27;m <tspan font-style="italic">building</tspan></text></svg>

@@ -27,11 +27,11 @@
 .rg{opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 1s ease-out both}
 @media (prefers-reduced-motion: reduce){.r,.f,.g,.p,.live,.n,.nu,.ti,.sl,.ai,.ro,.rg{animation:none!important;opacity:1!important;transform:none!important}.sh,.rg{display:none}}
 </style><g transform="translate(4.000 0)">
-<rect width="285.3333333333333" height="176" rx="14" fill="#f3f3f1"/>
+<rect x=".5" y=".5" width="284.3333333333333" height="175" rx="14" fill="#0d1117" stroke="#30363d"/>
 <g class="r" style="animation-delay:4.72s">
   <rect x="24" y="30" width="8" height="8" rx="2" fill="#ef3b2d"/>
-  <text x="40" y="39" font-family="Geist, system-ui, -apple-system, sans-serif" font-weight="600" font-size="18" fill="#111111">Pluto</text>
-  <text x="24" y="72" font-family="Geist, system-ui, -apple-system, sans-serif" font-size="14" fill="#3a3a3c">Multi-agent AI workspace: RAG over</text><text x="24" y="93" font-family="Geist, system-ui, -apple-system, sans-serif" font-size="14" fill="#3a3a3c">your documents, Gmail triage and</text><text x="24" y="114" font-family="Geist, system-ui, -apple-system, sans-serif" font-size="14" fill="#3a3a3c">code generation.</text>
-  <text x="24" y="152" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#6e6e73">Python  ·  ★ 8</text>
+  <text x="40" y="39" font-family="Geist, system-ui, -apple-system, sans-serif" font-weight="600" font-size="18" fill="#e6edf3">Pluto</text>
+  <text x="24" y="72" font-family="Geist, system-ui, -apple-system, sans-serif" font-size="14" fill="#c9d1d9">Multi-agent AI workspace: RAG over</text><text x="24" y="93" font-family="Geist, system-ui, -apple-system, sans-serif" font-size="14" fill="#c9d1d9">your documents, Gmail triage and</text><text x="24" y="114" font-family="Geist, system-ui, -apple-system, sans-serif" font-size="14" fill="#c9d1d9">code generation.</text>
+  <text x="24" y="152" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">Python  ·  ★ 8</text>
 </g>
 </g></svg>
