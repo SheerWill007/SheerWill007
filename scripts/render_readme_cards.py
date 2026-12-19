@@ -314,8 +314,8 @@ def activity(data):
 
 # ---- 4 · repo cards -----------------------------------------------------------
 REPO_W, REPO_H = 880 / 3 - 8, 176
-REPO_COLORS = [TECH, STUDIO, LEARN]
-REPOS = [(n, desc, lang, REPO_COLORS[i % 3]) for i, (n, desc, lang) in enumerate(P.REPOS)]
+REPO_COLORS = [TECH, STUDIO, LEARN, "#3fb950"]
+REPOS = [(n, desc, lang, REPO_COLORS[i % 4]) for i, (n, desc, lang) in enumerate(P.REPOS)]
 
 
 def repo_card(i, name, desc, lang, color, stars):
@@ -331,7 +331,7 @@ def repo_card(i, name, desc, lang, color, stars):
 </g>
 """
     write(f"repo-{name}.svg", svg(REPO_W, REPO_H, body, ["sans", "sans-b", "mono"], f"{name}: {desc}",
-                                  left=4 * i, right=8 - 4 * i))
+                                  left=4 * (i % 3), right=8 - 4 * (i % 3)))
 
 
 def section_title(text, italic, theme):
@@ -397,6 +397,51 @@ def heatmap(data):
                              f'Contribution graph: {data["total_contributions"]:,} contributions in the last year'))
 
 
+# ---- 6 · portfolio (two columns wide) ------------------------------------------
+def portfolio():
+    name, blurb = P.PORTFOLIO
+    w = W * 2 / 3 - 4
+    head, _, tail = name.partition(".")
+    title = escape(head) + (f'<tspan font-style="italic" fill="{TECH}">.{escape(tail)}</tspan>' if tail else "")
+    body = f"""
+<rect x=".5" y=".5" width="{w - 1:.3f}" height="{REPO_H - 1}" rx="14" fill="{PAPER}" stroke="{EDGE}"/>
+<g class="r" {d(5.0)}>
+  <rect x="24" y="30" width="8" height="8" rx="2" fill="{TECH}"/>
+  <text x="40" y="39" font-family="{MONO}" font-size="12" letter-spacing="1.2" fill="{MUTED}">PORTFOLIO</text>
+  <text class="nu" x="{w - 40:.1f}" y="40" font-family="{MONO}" font-size="16" fill="{TECH}">&#8599;</text>
+  <text x="22" y="104" font-family="{SERIF}" font-size="56" fill="{INK}">{title}</text>
+  {text_lines(24, 142, wrap(blurb, 72), 21, f'font-family="{SANS}" font-size="14" fill="{INK_SOFT}"')}
+</g>
+"""
+    write("portfolio.svg", svg(w, REPO_H, body, ["serif", "serif-i", "sans", "mono"],
+                               f"Portfolio: {name}. {blurb}", left=4, right=0))
+
+
+# ---- 7 · socials: one box, cut into one linked image per network ----------------
+SOC_H = 168
+
+
+def socials():
+    n = len(P.SOCIALS)
+    seg = W / n
+    for i, (key, name, handle, color) in enumerate(P.SOCIALS):
+        divider = f'<rect class="f" {d(5.3)} x="0" y="88" width="1" height="54" fill="{RULE}"/>' if i else ""
+        title = (f'<text class="r" {d(5.2)} x="24" y="54" font-family="{SERIF}" font-size="34" fill="{INK}">Socials</text>'
+                 if i == 0 else "")
+        body = f"""
+<defs><clipPath id="seg"><rect width="{seg:.3f}" height="{SOC_H}"/></clipPath></defs>
+<g clip-path="url(#seg)"><rect x="{-i * seg + .5:.3f}" y=".5" width="{W - 1}" height="{SOC_H - 1}" rx="14" fill="{PAPER}" stroke="{EDGE}"/></g>
+{divider}{title}
+<g class="r" {d(5.35 + i * 0.1)}>
+  <rect x="24" y="101" width="8" height="8" rx="2" fill="{color}"/>
+  <text x="40" y="110" font-family="{SANS}" font-weight="600" font-size="18" fill="{INK}">{escape(name)}</text>
+  <text class="nu" x="{seg - 34:.1f}" y="110" font-family="{MONO}" font-size="14" fill="{TECH}">&#8599;</text>
+  <text x="24" y="136" font-family="{MONO}" font-size="12" fill="{MUTED}">{escape(handle)}</text>
+</g>
+"""
+        write(f"social-{key}.svg", svg(seg, SOC_H, body, ["serif", "sans", "sans-b", "mono"], f"{name}: {handle}"))
+
+
 def repo_stars():
     stars = {}
     try:
@@ -422,6 +467,8 @@ if __name__ == "__main__":
     stars = repo_stars()
     for i, (name, desc, lang, color) in enumerate(REPOS):
         repo_card(i, name, desc, lang, color, stars.get(name, 0))
+    portfolio()
+    socials()
     section_title("What I'm", "building", "dark")
     section_title("What I'm", "building", "light")
     heatmap(data)

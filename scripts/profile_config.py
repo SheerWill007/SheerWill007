@@ -37,4 +37,16 @@ REPOS = [
     ("Formula-I", "Boxup: real-time F1 telemetry, race analytics and ML championship predictions on Kafka.", "Python"),
     ("Pluto", "Multi-agent AI workspace: RAG over your documents, Gmail triage and code generation.", "Python"),
     ("Agent-Sandbox", "Firecracker microVMs for AI agents, ~90 ms cold starts, with an SDK and MCP server.", "TypeScript"),
+    ("Fintech-Fraudies", "Real-time fraud detection: ML risk scoring and transaction monitoring in one monorepo.", "TypeScript"),
+]
+
+# ---- portfolio box (address shown, one-line blurb) -----------------------------
+PORTFOLIO = ("willx.tech", "Every project, case study and write-up I've shipped, in one place.")
+
+# ---- socials box (file key, name, handle, dot colour); links are set in README.md --
+SOCIALS = [
+    ("linkedin", "LinkedIn", "in/willxtech", "#0a66c2"),
+    ("medium", "Medium", "@williamtecumsehsherman007", "#e6edf3"),
+    ("substack", "Substack", "@sheerwill007", "#ff6719"),
+    ("instagram", "Instagram", "@thatguy.william", "#e1306c"),
 ]
