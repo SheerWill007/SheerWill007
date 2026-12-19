@@ -31,12 +31,15 @@ FONTS = os.path.join(ROOT, "fonts")
 PORTRAIT = os.path.join(ROOT, "portrait.svg")
 
 # ---- brand tokens -----------------------------------------------------------
-PAPER = "#f3f3f1"
-PAPER_DEEP = "#e2e2de"
-INK = "#111111"
-INK_SOFT = "#3a3a3c"
-MUTED = "#6e6e73"
-RULE = "#dcdcd7"
+PAPER = "#0d1117"      # GitHub dark background
+PAPER_DEEP = "#161b22"
+INK = "#e6edf3"
+INK_SOFT = "#c9d1d9"
+MUTED = "#8b949e"
+RULE = "#30363d"
+EDGE = "#30363d"       # 1px card border
+DARK = "#111111"
+PANEL = "#010409"
 TECH = "#2f55ff"
 STUDIO = "#ef3b2d"
 LEARN = "#ffc81a"
@@ -157,7 +160,7 @@ def hero():
             # rows "print" top to bottom like a slow terminal
             portrait.append(
                 f'<text class="f" style="animation-delay:{0.25 + i * 0.018:.3f}s;animation-duration:.35s" '
-                f'xml:space="preserve" x="20" y="{y}" fill="{PAPER}" font-size="7.2" '
+                f'xml:space="preserve" x="20" y="{y}" fill="{INK}" font-size="7.2" '
                 f'textLength="800" lengthAdjust="spacing">{txt}</text>'
             )
     s = 0.41
@@ -173,7 +176,7 @@ def hero():
       keyTimes="0;.45;1" dur="7s" begin="1.6s" repeatCount="indefinite"/>
   </linearGradient>
 </defs>
-<rect width="{W}" height="{h}" rx="14" fill="{PAPER}"/>
+<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="14" fill="{PAPER}" stroke="{EDGE}"/>
 <g class="f" {d(0)}>
   <rect class="live" x="48" y="49" width="8" height="8" rx="2" fill="{TECH}"/>
   <text x="66" y="57" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">{escape(P.ROLE)}</text>
@@ -187,7 +190,7 @@ def hero():
   <text x="48" y="396" font-family="{MONO}" font-size="13" fill="{INK}">{escape(P.SITE)}</text>
   <text class="nu" x="{48 + site_w + 8:.0f}" y="396" font-family="{MONO}" font-size="13" fill="{TECH}">&#8599;</text>
 </g>
-<rect class="f" {d(0.1)} x="512" y="38" width="344" height="344" rx="12" fill="{INK}"/>
+<rect class="f" {d(0.1)} x="512" y="38" width="344" height="344" rx="12" fill="{PANEL}" stroke="{EDGE}"/>
 <g transform="translate(520 46) scale({s}) translate(-20 -37)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
   {''.join(portrait)}
 </g>
@@ -266,7 +269,7 @@ def activity(data):
         is_best = m is best
         bh = max(4, round(m["total"] / top * maxh))
         x = x0 + i * (bw + gap)
-        fill = TECH if is_best else ("#c9c9c4" if partial else INK)
+        fill = TECH if is_best else ("#484f58" if partial else INK)
         label = datetime.date.fromisoformat(m["month"] + "-01").strftime("%b")
         bars.append(
             f'<rect class="g" style="animation-delay:{2.2 + i * 0.07:.2f}s" x="{x:.1f}" y="{base - bh}" '
@@ -285,7 +288,7 @@ def activity(data):
     total_days = len(data["days"])
     stats = [
         (f'{cs} <tspan font-style="italic">{"day" if cs == 1 else "days"}</tspan>', streak_note),
-        (f'{data["active_days"]}<tspan fill="#8e8e93"> / {total_days}</tspan>', "days with a commit"),
+        (f'{data["active_days"]}<tspan fill="{MUTED}"> / {total_days}</tspan>', "days with a commit"),
         (f'{data["best_day"]["count"]}', "on the busiest day"),
     ]
     side = []
@@ -299,7 +302,7 @@ def activity(data):
         if i < 2:
             side.append(f'<rect class="f" {d(2.6)} x="650" y="{y + 44}" width="190" height="1" fill="{RULE}"/>')
     body = f"""
-<rect width="{W}" height="{h}" rx="14" fill="{PAPER}"/>
+<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="14" fill="{PAPER}" stroke="{EDGE}"/>
 <text class="f" {d(1.9)} x="40" y="58" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">THE LAST 12 MONTHS ON GITHUB</text>
 <text class="r" {d(2.0)} x="38" y="114" font-family="{SERIF}" font-size="52" fill="{INK}">{data["total_contributions"]:,} <tspan font-style="italic">contributions</tspan></text>
 {''.join(bars)}
@@ -319,7 +322,7 @@ def repo_card(i, name, desc, lang, color, stars):
     delay = 4.6 + i * 0.12
     meta = f"{lang}  ·  ★ {stars}" if stars else lang
     body = f"""
-<rect width="{REPO_W}" height="{REPO_H}" rx="14" fill="{PAPER}"/>
+<rect x=".5" y=".5" width="{REPO_W - 1}" height="{REPO_H - 1}" rx="14" fill="{PAPER}" stroke="{EDGE}"/>
 <g class="r" {d(delay)}>
   <rect x="24" y="30" width="8" height="8" rx="2" fill="{color}"/>
   <text x="40" y="39" font-family="{SANS}" font-weight="600" font-size="18" fill="{INK}">{escape(name)}</text>
@@ -332,7 +335,7 @@ def repo_card(i, name, desc, lang, color, stars):
 
 
 def section_title(text, italic, theme):
-    fg = "#e6edf3" if theme == "dark" else INK
+    fg = "#e6edf3" if theme == "dark" else "#1f2328"
     body = (
         f'<text class="r" {d(4.4)} x="2" y="46" font-family="{SERIF}" font-size="34" fill="{fg}">{escape(text)} '
         f'<tspan font-style="italic">{escape(italic)}</tspan></text>'
@@ -341,7 +344,7 @@ def section_title(text, italic, theme):
 
 
 # ---- 5 · blue contribution graph -----------------------------------------------
-BLUE = [PAPER_DEEP, "#c8d3ff", "#94a8ff", "#6280ff", TECH, "#1a3be0"]
+BLUE = [PAPER_DEEP, "#0f2a6e", "#1a43b8", TECH, "#6b86ff", "#a9b9ff"]
 
 
 def level_for(c):
@@ -381,7 +384,7 @@ def heatmap(data):
     )
     h = gy + 7 * step + 44
     body = f"""
-<rect width="{W}" height="{h}" rx="14" fill="{PAPER}"/>
+<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="14" fill="{PAPER}" stroke="{EDGE}"/>
 <text class="r" {d(0.8)} x="42" y="62" font-family="{SERIF}" font-size="34" fill="{INK}">Every day, <tspan font-style="italic" fill="{TECH}">in blue</tspan></text>
 <text class="f" {d(0.8)} x="{right}" y="60" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">REFRESHED DAILY</text>
 {''.join(cells)}
@@ -411,7 +414,7 @@ def repo_stars():
 if __name__ == "__main__":
     data = json.load(open(DATA))
     hero()
-    tile_style = [(TECH, "#ffffff"), (STUDIO, "#ffffff"), (LEARN, INK)]
+    tile_style = [(TECH, "#ffffff"), (STUDIO, "#ffffff"), (LEARN, DARK)]
     for i, (name, label, num, word, blurb) in enumerate(P.TILES):
         color, on = tile_style[i]
         tile(name, label, color, on, num, word, blurb, 3.1 + i * 0.25, i)
