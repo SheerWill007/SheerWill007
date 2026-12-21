@@ -32,6 +32,6 @@
   <rect x="24" y="30" width="8" height="8" rx="2" fill="#ffc81a"/>
   <text x="40" y="39" font-family="Geist, system-ui, -apple-system, sans-serif" font-weight="600" font-size="18" fill="#e6edf3">Agent-Sandbox</text>
   <text x="24" y="72" font-family="Geist, system-ui, -apple-system, sans-serif" font-size="14" fill="#c9d1d9">Firecracker microVMs for AI</text><text x="24" y="93" font-family="Geist, system-ui, -apple-system, sans-serif" font-size="14" fill="#c9d1d9">agents, ~90 ms cold starts, with</text><text x="24" y="114" font-family="Geist, system-ui, -apple-system, sans-serif" font-size="14" fill="#c9d1d9">an SDK and MCP server.</text>
-  <text x="24" y="152" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">TypeScript</text>
+  <text x="24" y="152" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b949e">TypeScript  ·  ★ 6</text>
 </g>
 </g></svg>
